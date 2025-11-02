@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cisco Lab — Materi, Kuis & Game</title>
+  <style>
+    :root{
+      --bg:linear-gradient(120deg,#a8edea,#fed6e3);
+      --card:#ffffffcc;
+      --accent1:#6a11cb;
+      --accent2:#2575fc;
+      --text:#111;
+      --muted:#555;
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);padding:18px;min-height:100vh}
+    .wrap{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .logo{width:68px;height:68px;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(10,20,40,0.08)}
+    h1{font-size:20px}
+    nav{margin-left:auto;display:flex;gap:8px}
+    .tabbtn{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:var(--glass);cursor:pointer}
+    .tabbtn.active{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#fff;border-color:transparent}
+    main{background:transparent;margin-top:8px}
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(10,20,40,0.06);margin-bottom:14px}
+    .cols{display:grid;grid-template-columns:1fr 360px;gap:14px}
+    @media(max-width:980px){.cols{grid-template-columns:1fr}}
+    h2{color:var(--accent1);margin-bottom:8px}
+    pre{background:#071226;color:#dff4ff;padding:12px;border-radius:10px;overflow:auto}
+    .small{color:var(--muted);font-size:14px}
+    ul{margin-left:18px;margin-top:8px}
+    li{margin-bottom:8px}
+    .qitem{padding:10px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.04);margin-bottom:8px}
+    #gameArea{height:360px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.6));position:relative;padding:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.04)}
+    .device{position:absolute;width:120px;padding:8px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.06);box-shadow:0 8px 20px rgba(0,0,0,0.06);cursor:grab;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+    .palette{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:8px;z-index:40}
+    .palette .device{position:static;cursor:grab}
+    #svgOverlay{position:absolute;inset:0;pointer-events:none}
+    .btn{padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:var(--glass);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#fff;border:none}
+    footer{text-align:center;color:var(--muted);margin-top:14px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo"><img src="data:image/png;base64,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" alt="logo" style="width:100%;height:100%;object-fit:contain"></div>
+        <div>
+          <h1>Cisco Lab — Materi, Kuis & Game by Aloina Rananta</h1>
+          <div class="small">SMK Telkom Medan • Materi lengkap dan simulasi interaktif</div>
+        </div>
+      </div>
+      <nav>
+        <button class="tabbtn active" data-tab="materi">🧠 Materi</button>
+        <button class="tabbtn" data-tab="kuis">📝 Kuis</button>
+        <button class="tabbtn" data-tab="game">🎮 Game</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="materi" class="card">
+        <h2>Pengenalan Cisco & Perangkat Jaringan</h2>
+        <p class="small">Ringkasan materi utama — baca dulu sebelum praktik di tab Game atau Kuis.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div>
+            <h3>Perangkat</h3>
+            <ul>
+              <li><strong>Router</strong> — menghubungkan jaringan (Layer 3)</li>
+              <li><strong>Switch</strong> — menghubungkan perangkat dalam LAN (Layer 2)</li>
+              <li><strong>Access Point</strong> — akses nirkabel</li>
+              <li><strong>Firewall</strong> — kontrol keamanan lalu lintas</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Routing & VLAN</h3>
+            <ul>
+              <li><strong>Static</strong> — rute manual</li>
+              <li><strong>RIP</strong> — distance-vector, metric hop count</li>
+              <li><strong>OSPF</strong> — link-state, area</li>
+              <li><strong>VLAN</strong> — memisah broadcast domain; trunk 802.1Q</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top:12px">Contoh Perintah Cisco (singkat)</h3>
+        <pre>
+enable
+configure terminal
+hostname RouterA
+interface fastenterhet0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 192.168.10.254
+        </pre>
+
+        <h3 style="margin-top:12px">Keamanan & Praktik Baik</h3>
+        <ul>
+          <li>Gunakan VLAN untuk segmentasi</li>
+          <li>Implementasikan ACL untuk membatasi akses</li>
+          <li>Perbarui firmware & gunakan autentikasi manajemen</li>
+        </ul>
+      </section>
+
+      <div class="cols">
+        <div></div>
+
+        <div>
+          <div id="kuis" class="card" style="display:none">
+            <h2>Kuis — 10 soal</h2>
+            <div id="quizBox"></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn primary" id="gradeBtn">Periksa</button>
+              <button class="btn" id="resetBtn">Ulangi</button>
+            </div>
+            <div id="quizResult" style="margin-top:10px;font-weight:700"></div>
+          </div>
+
+          <div id="game" class="card" style="display:none">
+            <h2>Game Simulasi Mini</h2>
+            <div class="small">Drag perangkat dari palette, klik untuk pilih lalu klik perangkat lain untuk membuat kabel.</div>
+            <div id="gameArea" style="margin-top:10px">
+              <div class="palette">
+                <div class="device" data-type="pc"><div style="font-weight:700">PC</div><div style="font-size:12px;color:var(--muted)">End host</div></div>
+                <div class="device" data-type="switch"><div style="font-weight:700">Switch</div><div style="font-size:12px;color:var(--muted)">Layer 2</div></div>
+                <div class="device" data-type="router"><div style="font-weight:700">Router</div><div style="font-size:12px;color:var(--muted)">Layer 3</div></div>
+              </div>
+              <svg id="svgOverlay"></svg>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" id="startBtn">Mulai Level 1</button>
+              <button class="btn" id="clearBtn">Bersihkan</button>
+              <button class="btn" id="checkBtn">Cek Level</button>
+            </div>
+
+            <div id="gameStatus" style="margin-top:8px;font-weight:700"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>© 2025 SMK Telkom Medan —  By Aloina Rananta</footer>
+  </div>
+
+  <script>
+    // Tabs
+    document.querySelectorAll('.tabbtn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.remove('active')});
+        btn.classList.add('active');
+        var tab = btn.dataset.tab;
+        document.getElementById('materi').style.display = tab==='materi' ? 'block' : 'none';
+        document.getElementById('kuis').style.display = tab==='kuis' ? 'block' : 'none';
+        document.getElementById('game').style.display = tab==='game' ? 'block' : 'none';
+      });
+    });
+
+    // Quiz
+    var quizData = [
+      {q:"1) Cisco IOS adalah ...", opts:["Antivirus","Sistem operasi perangkat jaringan","Browser","Database"], a:1, explain:"IOS adalah OS pada perangkat Cisco."},
+      {q:"2) Perangkat yang menghubungkan beberapa jaringan berbeda adalah ...", opts:["Switch","Router","AP","Modem"], a:1, explain:"Router bekerja di layer 3."},
+      {q:"3) VLAN berguna untuk ...", opts:["Meningkatkan CPU","Memisahkan broadcast domain","Menyimpan data","Mendeteksi intrusi"], a:1, explain:"VLAN memisahkan broadcast domain."},
+      {q:"4) Perintah untuk masuk mode konfigurasi adalah ...", opts:["enable","configure terminal","exit","show"], a:1, explain:"configure terminal masuk ke mode konfigurasi global."},
+      {q:"5) Perintah 'no shutdown' berguna untuk ...", opts:["Mematikan interface","Mengaktifkan interface","Mengubah password","Menghapus konfigurasi"], a:1, explain:"no shutdown mengaktifkan interface."},
+      {q:"6) Trunk pada switch membawa ...", opts:["Satu VLAN","Beberapa VLAN","Hanya ARP","Hanya ICMP"], a:1, explain:"Trunk membawa beberapa VLAN via 802.1Q."},
+      {q:"7) RIP menggunakan metrik ...", opts:["Hop count","Bandwidth","Delay","Cost"], a:0, explain:"RIP menghitung hop count."},
+      {q:"8) OSPF termasuk ...", opts:["Distance-vector","Link-state","Hybrid","Static"], a:1, explain:"OSPF adalah link-state."},
+      {q:"9) Sintaks memberi IP ke interface adalah ...", opts:["ip address X Y","address ip X Y","set ip X Y","ip add X Y"], a:0, explain:"Gunakan: ip address <ip> <mask>."},
+      {q:"10) Router-on-a-stick dipakai untuk ...", opts:["Load balancing","Inter-VLAN routing","DHCP server","NAT"], a:1, explain:"Router-on-a-stick memungkinkan inter-VLAN routing."}
+    ];
+    var quizBox = document.getElementById('quizBox');
+    function renderQuiz(){ quizBox.innerHTML=''; quizData.forEach(function(it,idx){
+      var d = document.createElement('div'); d.className='qitem';
+      var html = '<div><strong>'+it.q+'</strong></div>' + it.opts.map(function(o,i){return '<label style="display:block;margin-top:6px"><input type="radio" name="q'+idx+'" value="'+i+'"> '+o+'</label>'}).join('') + '<div id="ex'+idx+'" style="display:none;margin-top:6px;font-size:13px"></div>';
+      d.innerHTML = html; quizBox.appendChild(d);
+    }); }
+    renderQuiz();
+    document.getElementById('gradeBtn').addEventListener('click', function(){
+      var sc=0; quizData.forEach(function(it,idx){ var chosen = document.querySelector('input[name="q'+idx+'"]:checked'); var ex = document.getElementById('ex'+idx);
+        if(chosen && parseInt(chosen.value,10)===it.a){ sc++; ex.style.display='block'; ex.style.color='green'; ex.innerText='Benar. '+it.explain; } else { ex.style.display='block'; ex.style.color='#b33'; ex.innerText='Salah. '+it.explain; }
+      }); document.getElementById('quizResult').innerText = 'Skor: '+sc+' / '+quizData.length; });
+    document.getElementById('resetBtn').addEventListener('click', function(){ renderQuiz(); document.getElementById('quizResult').innerText=''; });
+
+    // Game (simple drag & connect)
+    var gameArea = document.getElementById('gameArea'); var svg = document.getElementById('svgOverlay'); svg.setAttribute('width','100%'); svg.setAttribute('height','100%');
+    var deviceCounter=0; var items={}; var connections=[];
+    document.querySelectorAll('.palette .device').forEach(function(d){ d.draggable=true; d.addEventListener('dragstart', function(e){ e.dataTransfer.setData('text/plain', d.dataset.type); }); });
+    gameArea.addEventListener('dragover', function(e){ e.preventDefault(); });
+    gameArea.addEventListener('drop', function(e){ e.preventDefault(); var t = e.dataTransfer.getData('text/plain'); var rect = gameArea.getBoundingClientRect(); addDevice(t, e.clientX-rect.left-60, e.clientY-rect.top-20); redraw(); });
+
+    function addDevice(type,x,y){ var id='it'+(++deviceCounter); var el=document.createElement('div'); el.className='device'; el.dataset.id=id; el.dataset.type=type; el.style.left=x+'px'; el.style.top=y+'px'; el.innerHTML='<div style="font-weight:700">'+type.toUpperCase()+'</div><div style="font-size:12px;color:var(--muted)">'+(type==='pc'?'End host':type==='switch'?'Switch':'Router')+'</div>'; gameArea.appendChild(el); items[id]={id,el,type,x,y}; el.addEventListener('mousedown', function(ev){ startDrag(el,ev); }); el.addEventListener('click', function(){ onDeviceClick(id); }); return id; }
+    var dragEl=null, offset={x:0,y:0};
+    function startDrag(el,e){ dragEl=el; offset.x = e.clientX - el.getBoundingClientRect().left; offset.y = e.clientY - el.getBoundingClientRect().top; document.addEventListener('mousemove', dragMove); document.addEventListener('mouseup', dragUp); }
+    function dragMove(e){ if(!dragEl) return; var rect = gameArea.getBoundingClientRect(); var nx = e.clientX - rect.left - offset.x; var ny = e.clientY - rect.top - offset.y; dragEl.style.left = nx+'px'; dragEl.style.top = ny+'px'; items[dragEl.dataset.id].x = nx; items[dragEl.dataset.id].y = ny; redraw(); }
+    function dragUp(){ document.removeEventListener('mousemove', dragMove); document.removeEventListener('mouseup', dragUp); dragEl=null; }
+    var lastSelected=null;
+    function onDeviceClick(id){ if(!lastSelected){ lastSelected=id; items[id].el.style.outline='3px solid rgba(37,117,252,0.18)'; document.getElementById('gameStatus').innerText='Perangkat dipilih. Klik perangkat lain untuk sambungkan.'; } else if(lastSelected===id){ items[id].el.style.outline=''; lastSelected=null; document.getElementById('gameStatus').innerText=''; } else { connections.push({a:lastSelected,b:id}); items[lastSelected].el.style.outline=''; lastSelected=null; document.getElementById('gameStatus').innerText='Kabel dibuat.'; playTone(900,80); redraw(); } }
+    function redraw(){ while(svg.firstChild) svg.removeChild(svg.firstChild); for(var i=0;i<connections.length;i++){ var c=connections[i]; var a=items[c.a], b=items[c.b]; if(!a||!b) continue; var line=document.createElementNS('http://www.w3.org/2000/svg','line'); var ax=a.x + a.el.offsetWidth/2, ay=a.y + a.el.offsetHeight/2; var bx=b.x + b.el.offsetWidth/2, by=b.y + b.el.offsetHeight/2; line.setAttribute('x1',ax); line.setAttribute('y1',ay); line.setAttribute('x2',bx); line.setAttribute('y2',by); line.setAttribute('stroke','#0b1220'); line.setAttribute('stroke-opacity','0.08'); line.setAttribute('stroke-width','3'); svg.appendChild(line); } }
+
+    document.getElementById('startBtn').addEventListener('click', function(){ document.getElementById('gameStatus').innerText='Level 1: Sambungkan 2 PC ke SWITCH dan hubungkan ke ROUTER.'; document.querySelectorAll('#gameArea .device').forEach(function(el){ if(!el.closest('.palette')) el.remove(); }); Object.keys(items).forEach(function(k){ delete items[k]; }); connections.length=0; deviceCounter=0; addDevice('pc',80,220); addDevice('pc',80,60); addDevice('switch',300,140); addDevice('router',520,140); redraw(); });
+    document.getElementById('clearBtn').addEventListener('click', function(){ document.querySelectorAll('#gameArea .device').forEach(function(el){ if(!el.closest('.palette')) el.remove(); }); Object.keys(items).forEach(function(k){ delete items[k]; }); connections.length=0; deviceCounter=0; redraw(); document.getElementById('gameStatus').innerText='Area dibersihkan.'; });
+    document.getElementById('checkBtn').addEventListener('click', function(){ var pcs = Object.values(items).filter(function(it){return it.type==='pc'}).map(function(it){return it.id}); var sws = Object.values(items).filter(function(it){return it.type==='switch'}).map(function(it){return it.id}); var rts = Object.values(items).filter(function(it){return it.type==='router'}).map(function(it){return it.id}); if(pcs.length<2||sws.length<1||rts.length<1){ document.getElementById('gameStatus').innerText='Perangkat kurang.'; return; } var sw = sws[0], rt = rts[0]; var okPc = pcs.every(function(p){return connections.some(function(c){return (c.a===p&&c.b===sw)||(c.b===p&&c.a===sw)})}); var okSwRt = connections.some(function(c){return (c.a===sw&&c.b===rt)||(c.b===sw&&c.a===rt)}); if(okPc && okSwRt){ document.getElementById('gameStatus').innerText='Level 1 selesai!'; confetti(); playTone(880,120); } else document.getElementById('gameStatus').innerText='Koneksi belum benar, periksa kabelnya.'; });
+
+    function playTone(freq,dur){ try{ var ctx = new (window.AudioContext||window.webkitAudioContext)(); var o = ctx.createOscillator(); var g = ctx.createGain(); o.frequency.value = freq; o.type='sine'; o.connect(g); g.connect(ctx.destination); g.gain.value=0.0001; var now = ctx.currentTime; g.gain.linearRampToValueAtTime(0.09, now+0.01); o.start(now); g.gain.exponentialRampToValueAtTime(0.0001, now+dur/1000); o.stop(now+dur/1000+0.02); }catch(e){} }
+    function confetti(){ var cv = document.createElement('canvas'); cv.style.position='fixed'; cv.style.inset='0'; cv.style.pointerEvents='none'; document.body.appendChild(cv); var c = cv.getContext('2d'); cv.width=innerWidth; cv.height=innerHeight; var parts=[]; for(var i=0;i<80;i++) parts.push({x:Math.random()*cv.width,y:-10,vx:(Math.random()-0.5)*6,vy:Math.random()*4+2,s:Math.random()*6+3,h:Math.random()*360}); var raf; function run(){ c.clearRect(0,0,cv.width,cv.height); parts.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=0.05; c.fillStyle='hsl('+p.h+',80%,60%)'; c.fillRect(p.x,p.y,p.s,p.s*0.6); }); raf = requestAnimationFrame(run); } run(); setTimeout(function(){ cancelAnimationFrame(raf); cv.remove(); }, 3000); }
+  </script>
+</body>
+</html>
